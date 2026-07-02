@@ -5,6 +5,8 @@ import '../../services/alert_service.dart';
 import '../../services/auth_service.dart';
 import '../../services/family_service.dart';
 import '../../services/location_service.dart';
+import '../../services/notification_router.dart';
+import '../../services/notification_service.dart';
 import '../../services/place_service.dart';
 import '../../widgets/alert_tile.dart';
 import '../../widgets/sos_button.dart';
@@ -27,7 +29,31 @@ class _MainShellState extends State<MainShell> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _startLocationSharing());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _startLocationSharing();
+      _registerPushNotifications();
+    });
+    context.read<NotificationRouter>().addListener(_onNotificationNavigation);
+  }
+
+  @override
+  void dispose() {
+    context.read<NotificationRouter>().removeListener(_onNotificationNavigation);
+    super.dispose();
+  }
+
+  void _onNotificationNavigation() {
+    final tabIndex = context.read<NotificationRouter>().pendingTabIndex;
+    if (tabIndex != null && mounted) {
+      setState(() => _index = tabIndex);
+      context.read<NotificationRouter>().clearPendingNavigation();
+    }
+  }
+
+  Future<void> _registerPushNotifications() async {
+    final member = context.read<FamilyService>().currentMember;
+    if (member == null) return;
+    await context.read<NotificationService>().registerMember(member.uid);
   }
 
   Future<void> _startLocationSharing() async {
@@ -48,6 +74,17 @@ class _MainShellState extends State<MainShell> {
         );
       } catch (_) {}
     });
+  }
+
+  Future<void> _signOut() async {
+    final authService = context.read<AuthService>();
+    final notificationService = context.read<NotificationService>();
+    final uid = context.read<FamilyService>().currentMember?.uid;
+    if (uid != null) {
+      await notificationService.unregisterMember(uid);
+    }
+    if (!mounted) return;
+    await authService.signOut();
   }
 
   void _openAlertsTab() => setState(() => _index = 4);
@@ -89,10 +126,10 @@ class _MainShellState extends State<MainShell> {
               ),
             ],
           ),
-          Positioned(
+          const Positioned(
             right: 16,
             bottom: 16,
-            child: const SosButton(),
+            child: SosButton(),
           ),
         ],
       ),
@@ -133,7 +170,7 @@ class _MainShellState extends State<MainShell> {
               actions: [
                 IconButton(
                   icon: const Icon(Icons.logout),
-                  onPressed: () => context.read<AuthService>().signOut(),
+                  onPressed: _signOut,
                 ),
               ],
             )

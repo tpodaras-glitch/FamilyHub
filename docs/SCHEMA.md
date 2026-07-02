@@ -29,7 +29,7 @@ Document ID = Firebase Auth UID.
 | lastSeen | timestamp? | Last location upload |
 | currentPlaceId | string? | Place member is inside |
 | currentPlaceName | string? | Denormalized place name |
-| isSharingLocation | bool | Sharing toggle |
+| fcmToken | string? | Device token for push notifications |
 | sosActive | bool | True while SOS is unresolved |
 | sosTriggeredAt | timestamp? | When SOS was sent |
 

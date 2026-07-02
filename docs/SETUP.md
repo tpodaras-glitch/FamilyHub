@@ -50,7 +50,23 @@ flutterfire configure
 
 This regenerates `lib/firebase_options.dart` with real values.
 
-## 3. Google Maps
+## 3. Push Notifications (FCM)
+
+1. Firebase Console → **Project settings** → **Cloud Messaging**
+2. Ensure Cloud Messaging API is enabled in Google Cloud Console
+3. **iOS only:** upload your APNs authentication key (.p8) or certificate in Firebase Console → Cloud Messaging → Apple app configuration
+4. Deploy Cloud Functions (includes `onAlertCreatedPush`):
+
+```bash
+cd firebase
+firebase deploy --only functions
+```
+
+When any alert is created (SOS, arrival, departure), all other family members receive a push notification — even if the app is closed.
+
+On first launch, the app requests notification permission and saves each device's FCM token to Firestore.
+
+## 4. Google Maps
 
 1. [Google Cloud Console](https://console.cloud.google.com) → APIs & Services
 2. Enable **Maps SDK for Android** and **Maps SDK for iOS**
@@ -70,7 +86,7 @@ This regenerates `lib/firebase_options.dart` with real values.
 GMSServices.provideAPIKey("YOUR_KEY_HERE")
 ```
 
-## 4. Deploy Backend
+## 5. Deploy Backend
 
 ```bash
 cd firebase
@@ -79,7 +95,7 @@ firebase use --add   # select your project
 firebase deploy --only firestore:rules,firestore:indexes,functions
 ```
 
-## 5. Run the App
+## 6. Run the App
 
 ```bash
 cd app
@@ -87,7 +103,7 @@ flutter pub get
 flutter run
 ```
 
-## 6. First Use
+## 7. First Use
 
 1. Sign in with Google on your phone (parent account)
 2. Tap **Create family** → note the invite code
@@ -115,4 +131,4 @@ flutter run
 | Map is blank | Check Maps API key and billing |
 | Sign-in fails | Verify SHA-1 fingerprint in Firebase for Android |
 | No alerts | Deploy Cloud Functions; check member `currentPlaceId` changes |
-| History empty | Wait for location uploads; check Firestore indexes are deployed |
+| No push notifications | Enable FPN in Firebase; upload APNs key for iOS; check `fcmToken` on member doc |

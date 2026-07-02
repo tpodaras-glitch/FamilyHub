@@ -91,6 +91,66 @@ export const onMemberLocationUpdate = functions.firestore
     }
   });
 
+export const onAlertCreatedPush = functions.firestore
+  .document("alerts/{alertId}")
+  .onCreate(async (snap, context) => {
+    const alert = snap.data();
+    if (!alert?.familyId || !alert?.memberId) return;
+
+    const membersSnapshot = await db
+      .collection("members")
+      .where("familyId", "==", alert.familyId)
+      .get();
+
+    const tokens = membersSnapshot.docs
+      .filter((doc) => doc.id !== alert.memberId)
+      .map((doc) => doc.data().fcmToken as string | undefined)
+      .filter((token): token is string => Boolean(token));
+
+    if (tokens.length === 0) return;
+
+    const isSos = alert.type === "sos";
+    const title = isSos ? "SOS Alert" : "FamilyHub";
+    const body = (alert.message as string) ?? "New family alert";
+
+    const response = await admin.messaging().sendEachForMulticast({
+      tokens,
+      notification: { title, body },
+      data: {
+        type: (alert.type as string) ?? "alert",
+        alertId: context.params.alertId as string,
+        memberId: alert.memberId as string,
+      },
+      android: {
+        priority: "high",
+        notification: {
+          channelId: isSos ? "sos_alerts" : "family_alerts",
+          priority: "max",
+          defaultVibrateTimings: true,
+          visibility: "public",
+        },
+      },
+      apns: {
+        headers: {
+          "apns-priority": "10",
+        },
+        payload: {
+          aps: {
+            alert: { title, body },
+            sound: "default",
+            badge: 1,
+          },
+        },
+      },
+    });
+
+    functions.logger.info("Push sent", {
+      success: response.successCount,
+      failure: response.failureCount,
+      type: alert.type,
+    });
+  });
+
 export const cleanupOldLocationHistory = functions.pubsub
   .schedule("every 24 hours")
   .onRun(async () => {
