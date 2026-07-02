@@ -28,10 +28,25 @@ A private Flutter + Firebase app for real-time family location sharing, saved pl
 │   └── functions/        # Geofencing alert triggers
 └── docs/
     ├── SCHEMA.md         # Firestore collections
-    └── SETUP.md          # Step-by-step setup guide
+    ├── SETUP.md          # Configuration reference
+    └── DEPLOY.md         # Deploy & test on family phones ← start here
 ```
 
-## Quick Start
+## Deploy on family phones
+
+**Start here:** [`docs/DEPLOY.md`](docs/DEPLOY.md) — full checklist from Firebase setup to testing SOS on two phones.
+
+Quick commands:
+
+```bash
+# Deploy backend (once)
+./scripts/deploy-backend.sh
+
+# Build Android APK to share with family
+./scripts/build-android-apk.sh
+```
+
+## Quick Start (developer reference)
 
 1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
 2. Enable **Authentication** (Google provider)
