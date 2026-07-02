@@ -27,16 +27,19 @@ A private Flutter + Firebase app for real-time family location sharing, saved pl
 │   ├── firestore.indexes.json
 │   └── functions/        # Geofencing alert triggers
 └── docs/
-    ├── SCHEMA.md         # Firestore collections
-    ├── SETUP.md          # Configuration reference
-    └── DEPLOY.md         # Deploy & test on family phones ← start here
+    ├── ANDROID.md          # Android-only setup ← start here
+    ├── FIREBASE.md         # Firebase reference
+    ├── SETUP.md            # Configuration reference
+    └── DEPLOY.md           # Deploy & test (Android + iOS)
 ```
 
-## Deploy on family phones
+## Android-only setup (start here)
 
-**Firebase setup:** [`docs/FIREBASE.md`](docs/FIREBASE.md) — create project, enable services, connect app
+**[`docs/ANDROID.md`](docs/ANDROID.md)** — Firebase + build APK + install on family phones. No iPhone needed.
 
-**Deploy on phones:** [`docs/DEPLOY.md`](docs/DEPLOY.md) — install APK/TestFlight and test checklist
+Other docs:
+- [`docs/FIREBASE.md`](docs/FIREBASE.md) — Firebase reference (Android + iOS)
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — Full deploy guide (Android + iOS)
 
 Quick commands:
 
