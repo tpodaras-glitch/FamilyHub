@@ -1,5 +1,7 @@
 # Deploy & Test on Family Phones
 
+> **Firebase not set up yet?** Start with [`FIREBASE.md`](FIREBASE.md) first, then come back here.
+
 Step-by-step guide to get FamilyHub running on your family's devices. Allow about **30–45 minutes** for first-time setup.
 
 ---

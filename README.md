@@ -34,7 +34,9 @@ A private Flutter + Firebase app for real-time family location sharing, saved pl
 
 ## Deploy on family phones
 
-**Start here:** [`docs/DEPLOY.md`](docs/DEPLOY.md) — full checklist from Firebase setup to testing SOS on two phones.
+**Firebase setup:** [`docs/FIREBASE.md`](docs/FIREBASE.md) — create project, enable services, connect app
+
+**Deploy on phones:** [`docs/DEPLOY.md`](docs/DEPLOY.md) — install APK/TestFlight and test checklist
 
 Quick commands:
 
