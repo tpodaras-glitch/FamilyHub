@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function memberDoc(uid) {
+      return get(/databases/$(database)/documents/members/$(uid));
+    }
+
+    function isFamilyMember(familyId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && memberDoc(request.auth.uid).data.familyId == familyId;
+    }
+
+    function isParent(familyId) {
+      return isFamilyMember(familyId)
+        && memberDoc(request.auth.uid).data.role == 'parent';
+    }
+
+    match /families/{familyId} {
+      allow read: if isFamilyMember(familyId);
+      allow create: if isSignedIn()
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isParent(familyId);
+    }
+
+    match /members/{memberId} {
+      allow read: if isFamilyMember(resource.data.familyId);
+      allow create: if isSignedIn() && memberId == request.auth.uid;
+      allow update: if isSignedIn() && (
+        memberId == request.auth.uid
+        || isParent(resource.data.familyId)
+      );
+      allow delete: if isParent(resource.data.familyId);
+    }
+
+    match /places/{placeId} {
+      allow read: if isFamilyMember(resource.data.familyId);
+      allow create: if isFamilyMember(request.resource.data.familyId);
+      allow update, delete: if isFamilyMember(resource.data.familyId);
+    }
+
+    match /locationHistory/{pointId} {
+      allow read: if isFamilyMember(resource.data.familyId);
+      allow create: if isSignedIn()
+        && request.resource.data.memberId == request.auth.uid
+        && isFamilyMember(request.resource.data.familyId);
+    }
+
+    match /alerts/{alertId} {
+      allow read: if isFamilyMember(resource.data.familyId);
+      allow update: if isFamilyMember(resource.data.familyId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+    }
+  }
+}

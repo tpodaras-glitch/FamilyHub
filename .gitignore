@@ -1,0 +1,20 @@
+# Firebase
+firebase/functions/node_modules/
+firebase/functions/lib/
+.firebase/
+
+# Flutter SDK (local install)
+flutter-sdk/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+
+# Secrets (never commit real keys)
+**/google-services.json
+**/GoogleService-Info.plist
+**/*-firebase-adminsdk-*.json

@@ -1,2 +1,87 @@
-# Family-App-Locator
-Application that locates Family members
+# FamilyHub — Private Family Locator
+
+A private Flutter + Firebase app for real-time family location sharing, saved places, and geofencing alerts. Built for a single family — not a public product.
+
+## MVP Features
+
+| Feature | Status |
+|---------|--------|
+| Google sign-in | ✅ |
+| Create / join family via invite code | ✅ |
+| Live map with family members | ✅ |
+| Location updates every ~3 minutes | ✅ |
+| Battery level on member cards | ✅ |
+| Last seen / current place | ✅ |
+| Saved places (Home, School, etc.) | ✅ |
+| Arrival / departure alerts (Cloud Function) | ✅ |
+| Location history (48 hours) | ✅ |
+
+## Project Structure
+
+```
+├── app/                  # Flutter mobile app
+├── firebase/
+│   ├── firestore.rules   # Private family-only security rules
+│   ├── firestore.indexes.json
+│   └── functions/        # Geofencing alert triggers
+└── docs/
+    ├── SCHEMA.md         # Firestore collections
+    └── SETUP.md          # Step-by-step setup guide
+```
+
+## Quick Start
+
+1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
+2. Enable **Authentication** (Google provider)
+3. Create a **Firestore** database
+4. Enable **Cloud Functions** (Blaze plan required for scheduled cleanup)
+5. Add Android/iOS apps and run FlutterFire configure:
+
+```bash
+cd app
+dart pub global activate flutterfire_cli
+flutterfire configure
+```
+
+6. Add your Google Maps API key:
+   - Android: `app/android/app/src/main/AndroidManifest.xml`
+   - iOS: `app/ios/Runner/AppDelegate.swift` (see SETUP.md)
+
+7. Deploy Firebase backend:
+
+```bash
+cd firebase
+firebase deploy --only firestore:rules,firestore:indexes,functions
+```
+
+8. Run the app:
+
+```bash
+cd app
+flutter pub get
+flutter run
+```
+
+## How It Works
+
+1. **Parent** creates a family and gets a 6-character invite code
+2. **Family members** join with the code (child or guest role)
+3. Each device uploads GPS + battery every 3 minutes to Firestore
+4. The app detects which saved place the member is inside
+5. A Cloud Function fires when `currentPlaceId` changes → arrival/departure alert
+
+## Privacy
+
+- Only users in your family group can read location data (enforced by Firestore rules)
+- Location history is auto-deleted after 30 days (configurable per family)
+- No public signup — invite code required
+
+## Phase 2 (Not Yet Built)
+
+- SOS button
+- Push notifications (FCM)
+- Check-in requests
+- Driving / walking status
+- Weekly movement summary
+
+See `docs/SETUP.md` for full configuration details.

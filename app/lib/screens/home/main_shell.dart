@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/auth_service.dart';
+import '../../services/family_service.dart';
+import '../../services/location_service.dart';
+import '../../services/place_service.dart';
+import '../alerts/alerts_screen.dart';
+import '../family/family_screen.dart';
+import '../history/history_screen.dart';
+import '../map/map_screen.dart';
+import '../places/places_screen.dart';
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startLocationSharing());
+  }
+
+  Future<void> _startLocationSharing() async {
+    final familyService = context.read<FamilyService>();
+    final placeService = context.read<PlaceService>();
+    final locationService = context.read<LocationService>();
+
+    final familyId = familyService.familyId;
+    final member = familyService.currentMember;
+    if (familyId == null || member == null) return;
+
+    placeService.watchPlaces(familyId).listen((places) async {
+      try {
+        await locationService.startTracking(
+          memberId: member.uid,
+          familyId: familyId,
+          places: places,
+        );
+      } catch (_) {}
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final family = context.watch<FamilyService>().family;
+
+    final pages = [
+      const MapScreen(),
+      const PlacesScreen(),
+      const FamilyScreen(),
+      const HistoryScreen(),
+      const AlertsScreen(),
+    ];
+
+    return Scaffold(
+      body: IndexedStack(index: _index, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (value) => setState(() => _index = value),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.map_outlined),
+            selectedIcon: Icon(Icons.map),
+            label: 'Map',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.place_outlined),
+            selectedIcon: Icon(Icons.place),
+            label: 'Places',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people),
+            label: 'Family',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.timeline_outlined),
+            selectedIcon: Icon(Icons.timeline),
+            label: 'History',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.notifications_outlined),
+            selectedIcon: Icon(Icons.notifications),
+            label: 'Alerts',
+          ),
+        ],
+      ),
+      appBar: _index == 0
+          ? AppBar(
+              title: Text(family?.name ?? 'FamilyHub'),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.logout),
+                  onPressed: () => context.read<AuthService>().signOut(),
+                ),
+              ],
+            )
+          : null,
+    );
+  }
+}
