@@ -15,6 +15,7 @@ A private Flutter + Firebase app for real-time family location sharing, saved pl
 | Saved places (Home, School, etc.) | ✅ |
 | Arrival / departure alerts (Cloud Function) | ✅ |
 | Location history (48 hours) | ✅ |
+| SOS button (hold 2s) | ✅ |
 
 ## Project Structure
 
@@ -78,7 +79,6 @@ flutter run
 
 ## Phase 2 (Not Yet Built)
 
-- SOS button
 - Push notifications (FCM)
 - Check-in requests
 - Driving / walking status

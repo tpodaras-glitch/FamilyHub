@@ -17,6 +17,8 @@ class FamilyMember {
     this.currentPlaceId,
     this.currentPlaceName,
     this.isSharingLocation = true,
+    this.sosActive = false,
+    this.sosTriggeredAt,
   });
 
   final String uid;
@@ -32,6 +34,8 @@ class FamilyMember {
   final String? currentPlaceId;
   final String? currentPlaceName;
   final bool isSharingLocation;
+  final bool sosActive;
+  final DateTime? sosTriggeredAt;
 
   bool get hasLocation => latitude != null && longitude != null;
 
@@ -51,6 +55,8 @@ class FamilyMember {
       currentPlaceId: data['currentPlaceId'] as String?,
       currentPlaceName: data['currentPlaceName'] as String?,
       isSharingLocation: data['isSharingLocation'] as bool? ?? true,
+      sosActive: data['sosActive'] as bool? ?? false,
+      sosTriggeredAt: (data['sosTriggeredAt'] as Timestamp?)?.toDate(),
     );
   }
 

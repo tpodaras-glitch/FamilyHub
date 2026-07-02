@@ -13,6 +13,8 @@ class FamilyAlert {
     required this.timestamp,
     this.placeId,
     this.placeName,
+    this.latitude,
+    this.longitude,
     this.read = false,
   });
 
@@ -25,7 +27,11 @@ class FamilyAlert {
   final DateTime timestamp;
   final String? placeId;
   final String? placeName;
+  final double? latitude;
+  final double? longitude;
   final bool read;
+
+  bool get hasLocation => latitude != null && longitude != null;
 
   factory FamilyAlert.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data()!;
@@ -42,6 +48,8 @@ class FamilyAlert {
       timestamp: (data['timestamp'] as Timestamp).toDate(),
       placeId: data['placeId'] as String?,
       placeName: data['placeName'] as String?,
+      latitude: (data['latitude'] as num?)?.toDouble(),
+      longitude: (data['longitude'] as num?)?.toDouble(),
       read: data['read'] as bool? ?? false,
     );
   }
@@ -56,6 +64,8 @@ class FamilyAlert {
       'timestamp': Timestamp.fromDate(timestamp),
       'placeId': placeId,
       'placeName': placeName,
+      'latitude': latitude,
+      'longitude': longitude,
       'read': read,
     };
   }

@@ -30,6 +30,8 @@ Document ID = Firebase Auth UID.
 | currentPlaceId | string? | Place member is inside |
 | currentPlaceName | string? | Denormalized place name |
 | isSharingLocation | bool | Sharing toggle |
+| sosActive | bool | True while SOS is unresolved |
+| sosTriggeredAt | timestamp? | When SOS was sent |
 
 ### `places/{placeId}`
 
@@ -69,6 +71,8 @@ Document ID = Firebase Auth UID.
 | message | string | Human-readable text |
 | placeId | string? | Related place |
 | placeName | string? | Denormalized |
+| latitude | number? | SOS location |
+| longitude | number? | SOS location |
 | timestamp | timestamp | When fired |
 | read | bool | Seen by parent |
 

@@ -105,18 +105,22 @@ class _MapScreenState extends State<MapScreen> {
 
   Set<Marker> _buildMarkers(List<FamilyMember> members) {
     return members.where((m) => m.hasLocation).map((member) {
+      final hue = member.sosActive
+          ? BitmapDescriptor.hueOrange
+          : _selectedMemberId == member.uid
+              ? BitmapDescriptor.hueAzure
+              : BitmapDescriptor.hueRed;
+
       return Marker(
         markerId: MarkerId(member.uid),
         position: LatLng(member.latitude!, member.longitude!),
         infoWindow: InfoWindow(
-          title: member.displayName,
+          title: member.sosActive
+              ? '${member.displayName} — SOS'
+              : member.displayName,
           snippet: member.currentPlaceName ?? 'On the move',
         ),
-        icon: BitmapDescriptor.defaultMarkerWithHue(
-          _selectedMemberId == member.uid
-              ? BitmapDescriptor.hueAzure
-              : BitmapDescriptor.hueRed,
-        ),
+        icon: BitmapDescriptor.defaultMarkerWithHue(hue),
       );
     }).toSet();
   }

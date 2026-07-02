@@ -24,7 +24,11 @@ class MemberCard extends StatelessWidget {
         : 'No location yet';
 
     return Card(
-      color: isSelected ? AppTheme.primary.withValues(alpha: 0.08) : null,
+      color: member.sosActive
+          ? AppTheme.danger.withValues(alpha: 0.08)
+          : isSelected
+              ? AppTheme.primary.withValues(alpha: 0.08)
+              : null,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
@@ -54,17 +58,46 @@ class MemberCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      member.displayName,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        color: AppTheme.textPrimary,
-                      ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            member.displayName,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
+                        ),
+                        if (member.sosActive) ...[
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.danger,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Text(
+                              'SOS',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      member.currentPlaceName ?? lastSeenText,
+                      member.sosActive
+                          ? 'Emergency — needs help'
+                          : member.currentPlaceName ?? lastSeenText,
                       style: const TextStyle(
                         color: AppTheme.textSecondary,
                         fontSize: 13,

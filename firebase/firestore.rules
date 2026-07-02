@@ -53,6 +53,11 @@ service cloud.firestore {
 
     match /alerts/{alertId} {
       allow read: if isFamilyMember(resource.data.familyId);
+      allow create: if isSignedIn()
+        && request.resource.data.memberId == request.auth.uid
+        && isFamilyMember(request.resource.data.familyId)
+        && request.resource.data.type == 'sos'
+        && request.resource.data.read == false;
       allow update: if isFamilyMember(resource.data.familyId)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
     }

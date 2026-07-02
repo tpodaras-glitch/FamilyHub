@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../services/alert_service.dart';
 import '../../services/auth_service.dart';
 import '../../services/family_service.dart';
 import '../../services/location_service.dart';
 import '../../services/place_service.dart';
+import '../../widgets/alert_tile.dart';
+import '../../widgets/sos_button.dart';
 import '../alerts/alerts_screen.dart';
 import '../family/family_screen.dart';
 import '../history/history_screen.dart';
@@ -47,9 +50,13 @@ class _MainShellState extends State<MainShell> {
     });
   }
 
+  void _openAlertsTab() => setState(() => _index = 4);
+
   @override
   Widget build(BuildContext context) {
     final family = context.watch<FamilyService>().family;
+    final familyId = context.watch<FamilyService>().familyId;
+    final currentUid = context.watch<FamilyService>().currentMember?.uid;
 
     final pages = [
       const MapScreen(),
@@ -60,7 +67,35 @@ class _MainShellState extends State<MainShell> {
     ];
 
     return Scaffold(
-      body: IndexedStack(index: _index, children: pages),
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              if (familyId != null)
+                StreamBuilder(
+                  stream: context.read<AlertService>().watchActiveSosAlerts(familyId),
+                  builder: (context, snapshot) {
+                    final sosAlerts = (snapshot.data ?? [])
+                        .where((alert) => alert.memberId != currentUid)
+                        .toList();
+                    return SosBanner(
+                      alerts: sosAlerts,
+                      onTap: _openAlertsTab,
+                    );
+                  },
+                ),
+              Expanded(
+                child: IndexedStack(index: _index, children: pages),
+              ),
+            ],
+          ),
+          Positioned(
+            right: 16,
+            bottom: 16,
+            child: const SosButton(),
+          ),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (value) => setState(() => _index = value),

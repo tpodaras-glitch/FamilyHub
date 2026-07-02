@@ -87,8 +87,11 @@ class LocationService extends ChangeNotifier {
     required String memberId,
     required String familyId,
     required List<Place> places,
+    Position? positionOverride,
   }) async {
-    final position = _lastPosition ?? await Geolocator.getCurrentPosition();
+    final position =
+        positionOverride ?? _lastPosition ?? await Geolocator.getCurrentPosition();
+    _lastPosition = position;
     _batteryLevel = await _battery.batteryLevel;
 
     final containingPlace = GeoUtils.findContainingPlace(
