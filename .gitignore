@@ -3,6 +3,13 @@ firebase/functions/node_modules/
 firebase/functions/lib/
 .firebase/
 
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
 # Flutter SDK (local install)
 flutter-sdk/
 
@@ -18,3 +25,24 @@ flutter-sdk/
 **/google-services.json
 **/GoogleService-Info.plist
 **/*-firebase-adminsdk-*.json
+
+# Android
+android/local.properties
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/captures/
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Flutter/app.flx
+ios/Flutter/app.zip
+ios/Flutter/flutter_assets/
+ios/ServiceDefinitions.json
+ios/Runner/GeneratedPluginRegistrant.*

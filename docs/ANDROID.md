@@ -58,13 +58,13 @@ com.familyhub.family_locator
 4. Save to:
 
 ```
-app/android/app/google-services.json
+android/app/google-services.json
 ```
 
 ### 6. Add SHA-1 fingerprint (required for Google Sign-In)
 
 ```bash
-cd app/android
+cd android
 ./gradlew signingReport
 ```
 
@@ -81,7 +81,7 @@ Firebase Console → Project settings → Your Android app → **Add fingerprint
 ## Part 2 — Connect app to Firebase (~5 min)
 
 ```bash
-cd app
+# run from project root
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
@@ -90,12 +90,11 @@ When prompted:
 - Select your Firebase project
 - Select **Android only** (deselect iOS if shown)
 
-This updates `app/lib/firebase_options.dart` with real keys.
+This updates `lib/firebase_options.dart` with real keys.
 
 Verify:
 
 ```bash
-cd ..   # repo root
 ./scripts/check-firebase-setup.sh --android-only
 ```
 
@@ -113,7 +112,7 @@ Firebase does **not** include Maps — you need a separate API key.
    - Package: `com.familyhub.family_locator`
    - SHA-1: same fingerprint from Part 1 step 6
 
-Edit `app/android/app/src/main/AndroidManifest.xml`:
+Edit `android/app/src/main/AndroidManifest.xml`:
 
 ```xml
 <meta-data
@@ -167,7 +166,7 @@ Confirm in Firebase Console → **Functions** — three functions listed:
 2. Connect phone to computer
 
 ```bash
-cd app
+# run from project root
 flutter pub get
 flutter devices          # confirm phone listed
 flutter run --release
@@ -182,7 +181,7 @@ flutter run --release
 APK path:
 
 ```
-app/build/app/outputs/flutter-apk/app-release.apk
+build/app/outputs/flutter-apk/app-release.apk
 ```
 
 Share via Google Drive, WhatsApp, or email. On each phone:
@@ -251,7 +250,7 @@ Use two Android phones (parent + child):
 |---------|-----|
 | Google Sign-In fails | Add SHA-1 to Firebase (Part 1 step 6) |
 | Map is blank/grey | Maps API key + enable billing in Google Cloud |
-| `google-services.json` missing | Download from Firebase, place in `app/android/app/` |
+| `google-services.json` missing | Download from Firebase, place in `android/app/` |
 | Permission denied errors | Run `./scripts/deploy-backend.sh` again |
 | No push notifications | Check Firestore → `members` → `fcmToken` exists; allow notifications |
 | Location stops updating | Battery → Unrestricted; Location → Allow all the time |
@@ -278,7 +277,9 @@ Run the checker anytime:
 ./scripts/build-android-apk.sh
 
 # Run on connected phone
-cd app && flutter run --release
+# Run on connected phone
+flutter pub get
+flutter run --release
 ```
 
 ---

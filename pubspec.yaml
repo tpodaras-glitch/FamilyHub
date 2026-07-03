@@ -1,5 +1,5 @@
-name: family_locator
-description: Private family location tracker with geofencing and safe zones.
+name: family_hub
+description: FamilyHub — private family location tracker with geofencing and safe zones.
 publish_to: 'none'
 version: 1.0.0+1
 

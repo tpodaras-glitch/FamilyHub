@@ -1,21 +1,20 @@
 # Put your Firebase file here
 
-Download **`google-services.json`** from Firebase Console and save it in **this folder** with this exact name:
+Download **`google-services.json`** from Firebase Console and save it in **this folder**:
 
 ```
-google-services.json
+android/app/google-services.json
 ```
 
-## This folder path
+## Full path in the project
 
 ```
-Family-App-Locator/
-  app/
-    android/
-      app/                    ← YOU ARE HERE
-        google-services.json  ← add the downloaded file here
-        build.gradle
-        src/
+FamilyHub/
+  android/
+    app/                    ← YOU ARE HERE
+      google-services.json  ← add the downloaded file here
+      build.gradle
+      src/
 ```
 
 ## How to download from Firebase
@@ -26,11 +25,11 @@ Family-App-Locator/
 4. Under **Your apps**, add or select the **Android** app
 5. Package name must be exactly: `com.familyhub.family_locator`
 6. Click **Download google-services.json**
-7. Move the downloaded file into **this folder**
+7. Save the file in **this folder**
 
 ## Check it worked
 
-From the repo root, run:
+From the project root, run:
 
 ```bash
 ./scripts/check-firebase-setup.sh --android-only

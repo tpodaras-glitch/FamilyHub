@@ -1,31 +1,89 @@
-# Family-App-Locator
+# FamilyHub
 
-Application that locates Family members
+Private family location app — live map, saved places, geofencing alerts, SOS, and push notifications. Built for **your family only** (invite code required).
 
-## Where is the Flutter app?
+## Features
 
-The mobile app is inside the **`app/`** folder:
+| Feature | Status |
+|---------|--------|
+| Google sign-in | ✅ |
+| Create / join family via invite code | ✅ |
+| Live map with family members | ✅ |
+| Location updates every ~3 minutes | ✅ |
+| Battery level + last seen | ✅ |
+| Saved places (Home, School, etc.) | ✅ |
+| Arrival / departure alerts | ✅ |
+| Location history (48 hours) | ✅ |
+| SOS button (hold 2s) | ✅ |
+| Push notifications (FCM) | ✅ |
+
+## Project structure
+
+When you open this repo in Cursor, you should see:
 
 ```
-Family-App-Locator/
-├── app/                    ← Flutter app (open this for pubspec.yaml, android/, lib/)
-│   ├── pubspec.yaml
-│   ├── android/
-│   │   └── app/
-│   │       └── google-services.json   ← download from Firebase (see README there)
-│   └── lib/
-├── firebase/               ← backend (Firestore rules + Cloud Functions)
-├── docs/                   ← setup guides
-│   └── ANDROID.md          ← start here for Android setup
-└── scripts/
+FamilyHub/
+├── pubspec.yaml          ← Flutter project root
+├── android/              ← Android app (google-services.json goes here)
+├── ios/
+├── lib/                  ← App source code
+├── firebase/             ← Firestore rules + Cloud Functions
+├── docs/                 ← Setup guides
+└── scripts/              ← Deploy helpers
 ```
 
 ## Quick start (Android)
 
-1. Clone this repo
-2. Follow **[docs/ANDROID.md](docs/ANDROID.md)**
-3. Download `google-services.json` from Firebase → put in `app/android/app/`
+1. **Clone this repo**
+   ```bash
+   git clone https://github.com/tpodaras-glitch/FamilyHub.git
+   cd FamilyHub
+   ```
 
-## Don't see the `app/` folder?
+2. **Follow [`docs/ANDROID.md`](docs/ANDROID.md)** — Firebase, Maps key, deploy backend
 
-You may have opened the wrong directory in Cursor. Use **File → Open Folder** and select the cloned `Family-App-Locator` folder (not a parent or empty folder).
+3. **Download `google-services.json`** from Firebase → save to:
+   ```
+   android/app/google-services.json
+   ```
+
+4. **Build APK**
+   ```bash
+   ./scripts/build-android-apk.sh
+   ```
+
+5. **Install** `build/app/outputs/flutter-apk/app-release.apk` on family phones
+
+## Verify setup
+
+```bash
+./scripts/check-firebase-setup.sh --android-only
+```
+
+## Documentation
+
+| Guide | Purpose |
+|-------|---------|
+| [`docs/ANDROID.md`](docs/ANDROID.md) | Android-only setup (start here) |
+| [`docs/FIREBASE.md`](docs/FIREBASE.md) | Firebase reference |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | Deploy + test checklist |
+| [`docs/SCHEMA.md`](docs/SCHEMA.md) | Firestore data model |
+
+## Scripts
+
+```bash
+./scripts/deploy-backend.sh              # Deploy Firestore rules + Cloud Functions
+./scripts/build-android-apk.sh           # Build release APK
+./scripts/check-firebase-setup.sh --android-only
+```
+
+## Phase 2 (not built yet)
+
+- Check-in button ("I arrived safely")
+- Missed arrival alerts
+- Driving / walking status
+- Weekly movement summary
+
+## License
+
+Private family use.

@@ -39,21 +39,21 @@ Step-by-step guide to get FamilyHub running on your family's devices. Allow abou
 1. Project settings → **Add app** → Android
 2. Package name: `com.familyhub.family_locator`
 3. Download `google-services.json`
-4. Place it at: `app/android/app/google-services.json`
+4. Place it at: `android/app/google-services.json`
 
 ### 1.4 Register iOS app
 
 1. Project settings → **Add app** → iOS
 2. Bundle ID: `com.familyhub.familyLocator`
 3. Download `GoogleService-Info.plist`
-4. Place it at: `app/ios/Runner/GoogleService-Info.plist`
+4. Place it at: `ios/Runner/GoogleService-Info.plist`
 
 ### 1.5 FlutterFire configure
 
 On your Mac/PC with Flutter installed:
 
 ```bash
-cd app
+# run from project root
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
@@ -67,7 +67,7 @@ Google Sign-In requires your app's SHA-1 fingerprint in Firebase.
 **Debug builds** (testing):
 
 ```bash
-cd app/android
+cd android
 ./gradlew signingReport
 ```
 
@@ -86,13 +86,13 @@ Copy the **SHA-1** under `Variant: debug` → Firebase Console → Project setti
    - Android: package `com.familyhub.family_locator` + your SHA-1
    - iOS: bundle ID `com.familyhub.familyLocator`
 
-**Android** — edit `app/android/app/src/main/AndroidManifest.xml`:
+**Android** — edit `android/app/src/main/AndroidManifest.xml`:
 
 ```xml
 android:value="AIzaSy..."   <!-- your real key -->
 ```
 
-**iOS** — edit `app/ios/Runner/Info.plist`:
+**iOS** — edit `ios/Runner/Info.plist`:
 
 ```xml
 <key>GMSApiKey</key>
@@ -139,7 +139,7 @@ Confirm in Firebase Console → Functions that these are active:
 ### Option A: USB debug (fastest for first test)
 
 ```bash
-cd app
+# run from project root
 flutter pub get
 flutter devices                   # confirm phone appears
 flutter run --release
@@ -150,11 +150,11 @@ Enable **Developer options → USB debugging** on the phone.
 ### Option B: Share APK (no computer needed after build)
 
 ```bash
-cd app
+# run from project root
 flutter build apk --release
 ```
 
-APK location: `app/build/app/outputs/flutter-apk/app-release.apk`
+APK location: `build/app/outputs/flutter-apk/app-release.apk`
 
 Share via AirDrop, email, or Google Drive. On each phone:
 
@@ -170,7 +170,7 @@ Requires a Mac with Xcode.
 
 ### Option A: Direct install (your devices only)
 
-1. Open `app/ios/Runner.xcworkspace` in Xcode
+1. Open `ios/Runner.xcworkspace` in Xcode
 2. Select your Apple ID under **Signing & Capabilities**
 3. Connect iPhone → select device → **Run**
 

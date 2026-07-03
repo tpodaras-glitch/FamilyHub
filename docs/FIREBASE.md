@@ -71,7 +71,7 @@ No extra OAuth client setup needed — Firebase creates it automatically when yo
 5. Place it here (exact path):
 
 ```
-app/android/app/google-services.json
+android/app/google-services.json
 ```
 
 6. Skip the SDK steps in the console — Flutter handles this
@@ -82,7 +82,7 @@ app/android/app/google-services.json
 On your computer:
 
 ```bash
-cd app/android
+cd android
 ./gradlew signingReport
 ```
 
@@ -108,7 +108,7 @@ Back in Firebase Console → Project settings → **Your apps** → Android app 
 4. Place it here:
 
 ```
-app/ios/Runner/GoogleService-Info.plist
+ios/Runner/GoogleService-Info.plist
 ```
 
 5. Continue to console
@@ -120,7 +120,7 @@ app/ios/Runner/GoogleService-Info.plist
 On your Mac/PC with Flutter installed:
 
 ```bash
-cd app
+# run from project root
 dart pub global activate flutterfire_cli
 export PATH="$PATH:$HOME/.pub-cache/bin"   # if flutterfire not found
 flutterfire configure
@@ -130,7 +130,7 @@ When prompted:
 - Select your Firebase project
 - Select platforms: **Android** and **iOS** (space to select, enter to confirm)
 
-This regenerates `app/lib/firebase_options.dart` with real API keys.
+This regenerates `lib/firebase_options.dart` with real API keys.
 
 ---
 
@@ -199,7 +199,7 @@ Firebase Console → **Build** → **Functions**. You should see:
 Fix any errors it reports, then run the app:
 
 ```bash
-cd app
+# run from project root
 flutter pub get
 flutter run
 ```
@@ -255,7 +255,7 @@ Replace `YOUR_PROJECT_ID` with your project ID:
 | Google Sign-In fails | Missing SHA-1 | Add fingerprint (Step 4) |
 | `Permission denied` | Rules not deployed | `firebase deploy --only firestore:rules` |
 | Functions not firing | Blaze plan not enabled | Upgrade plan (Step 1) |
-| `google-services.json` missing | File not downloaded | Download from Firebase, place in `app/android/app/` |
+| `google-services.json` missing | File not downloaded | Download from Firebase, place in `android/app/` |
 | Push not working (iOS) | No APNs key | Upload .p8 (Step 7) |
 | Index error in logs | Indexes not deployed | `firebase deploy --only firestore:indexes` |
 

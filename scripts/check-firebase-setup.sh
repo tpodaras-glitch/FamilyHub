@@ -25,38 +25,34 @@ fi
 echo "=============================="
 echo ""
 
-# Android google-services.json
 echo "Android"
-if [[ -f "$ROOT/app/android/app/google-services.json" ]]; then
+if [[ -f "$ROOT/android/app/google-services.json" ]]; then
   ok "google-services.json found"
 else
-  fail "Missing app/android/app/google-services.json"
+  fail "Missing android/app/google-services.json"
   echo "      → Firebase Console → Project settings → Android app → Download"
 fi
 
-# iOS GoogleService-Info.plist
 if ! $ANDROID_ONLY; then
   echo ""
   echo "iOS"
-  if [[ -f "$ROOT/app/ios/Runner/GoogleService-Info.plist" ]]; then
+  if [[ -f "$ROOT/ios/Runner/GoogleService-Info.plist" ]]; then
     ok "GoogleService-Info.plist found"
   else
-    warn "Missing app/ios/Runner/GoogleService-Info.plist (skip if Android-only)"
+    warn "Missing ios/Runner/GoogleService-Info.plist (skip if Android-only)"
   fi
 fi
 
-# firebase_options.dart placeholders
 echo ""
 echo "FlutterFire"
-OPTIONS="$ROOT/app/lib/firebase_options.dart"
+OPTIONS="$ROOT/lib/firebase_options.dart"
 if grep -q "YOUR_PROJECT_ID" "$OPTIONS" 2>/dev/null; then
   fail "firebase_options.dart still has placeholder values"
-  echo "      → Run: cd app && flutterfire configure"
+  echo "      → Run: flutterfire configure"
 else
   ok "firebase_options.dart configured"
 fi
 
-# Firebase CLI project link
 echo ""
 echo "Firebase CLI"
 if [[ -f "$ROOT/firebase/.firebaserc" ]]; then
@@ -77,10 +73,9 @@ else
   fi
 fi
 
-# Google Maps key
 echo ""
 echo "Google Maps"
-MANIFEST="$ROOT/app/android/app/src/main/AndroidManifest.xml"
+MANIFEST="$ROOT/android/app/src/main/AndroidManifest.xml"
 if grep -q "YOUR_GOOGLE_MAPS_API_KEY" "$MANIFEST" 2>/dev/null; then
   if $ANDROID_ONLY; then
     fail "Android Maps API key not set in AndroidManifest.xml"
@@ -92,7 +87,7 @@ else
 fi
 
 if ! $ANDROID_ONLY; then
-  PLIST="$ROOT/app/ios/Runner/Info.plist"
+  PLIST="$ROOT/ios/Runner/Info.plist"
   if grep -q "YOUR_GOOGLE_MAPS_API_KEY" "$PLIST" 2>/dev/null; then
     warn "iOS Maps API key not set in Info.plist"
   else
@@ -100,7 +95,6 @@ if ! $ANDROID_ONLY; then
   fi
 fi
 
-# Cloud Functions built
 echo ""
 echo "Cloud Functions"
 if [[ -f "$ROOT/firebase/functions/lib/index.js" ]]; then
@@ -110,7 +104,6 @@ else
   echo "      → Run: cd firebase/functions && npm install && npm run build"
 fi
 
-# Summary
 echo ""
 echo "=============================="
 GUIDE="docs/ANDROID.md"

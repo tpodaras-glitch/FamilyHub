@@ -33,18 +33,18 @@ Requires Blaze (pay-as-you-go) plan for scheduled functions. Free tier covers a 
 
 1. Project settings → Add app → Android
 2. Package name: `com.familyhub.family_locator`
-3. Download `google-services.json` → place in `app/android/app/`
+3. Download `google-services.json` → place in `android/app/`
 
 ### iOS
 
 1. Add app → iOS
 2. Bundle ID: `com.familyhub.familyLocator`
-3. Download `GoogleService-Info.plist` → add to `app/ios/Runner/` in Xcode
+3. Download `GoogleService-Info.plist` → add to `ios/Runner/` in Xcode
 
 ### FlutterFire
 
 ```bash
-cd app
+# run from project root
 flutterfire configure
 ```
 
@@ -72,7 +72,7 @@ On first launch, the app requests notification permission and saves each device'
 2. Enable **Maps SDK for Android** and **Maps SDK for iOS**
 3. Create an API key and restrict it to your app's bundle ID / SHA-1
 
-**Android** — edit `app/android/app/src/main/AndroidManifest.xml`:
+**Android** — edit `android/app/src/main/AndroidManifest.xml`:
 
 ```xml
 <meta-data
@@ -80,7 +80,7 @@ On first launch, the app requests notification permission and saves each device'
     android:value="YOUR_KEY_HERE" />
 ```
 
-**iOS** — add to `app/ios/Runner/AppDelegate.swift`:
+**iOS** — add to `ios/Runner/AppDelegate.swift`:
 
 ```swift
 GMSServices.provideAPIKey("YOUR_KEY_HERE")
@@ -98,7 +98,7 @@ firebase deploy --only firestore:rules,firestore:indexes,functions
 ## 6. Run the App
 
 ```bash
-cd app
+# run from project root
 flutter pub get
 flutter run
 ```
